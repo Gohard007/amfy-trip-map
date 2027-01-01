@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Amfy Trip Map</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#16243a"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+html,body{margin:0;height:100%;font-family:'Segoe UI',Arial,sans-serif;background:#0d1620;color:#fff;}
+#header{padding:14px 18px;background:#16243a;border-bottom:3px solid #f2c14e;}
+#header h1{margin:0;font-size:17px;color:#f2c14e;}
+#header p{margin:2px 0 0;font-size:11px;color:#cfd8e3;}
+#map{position:absolute;top:66px;bottom:0;left:0;right:0;}
+.leaflet-popup-content-wrapper{background:#16243a;color:#fff;border-radius:10px;}
+.leaflet-popup-tip{background:#16243a;}
+.popup-day{color:#f2c14e;font-weight:700;font-size:12px;text-transform:uppercase;}
+.popup-name{font-size:15px;font-weight:700;margin:2px 0;}
+.popup-note{font-size:13px;color:#cfd8e3;}
+.num-icon{background:#f2c14e;color:#16243a;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+</style>
+</head>
+<body>
+<div id="header"><h1>🦘 Amfy Trip Map — Scottish Whisky Road Trip</h1>
+<p>1-7 Jan 2027 · 7 days, 6 nights · tap pins for details</p></div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const stops = [{"n":1,"name":"Glasgow","lat":55.8642,"lon":-4.2518,"day":"Start / Finish","note":"Trip begins & ends here."},{"n":2,"name":"Oban","lat":56.4152,"lon":-5.4719,"day":"Day 1","note":"Oban Distillery · Inveraray Castle"},{"n":3,"name":"Fort William","lat":56.8198,"lon":-5.1052,"day":"Day 2","note":"Ben Nevis Distillery · Glencoe"},{"n":4,"name":"Portree, Skye","lat":57.4125,"lon":-6.1947,"day":"Day 3","note":"Talisker Distillery · Eilean Donan Castle"},{"n":5,"name":"Inverness","lat":57.4778,"lon":-4.2247,"day":"Day 4","note":"Urquhart Castle · Loch Ness"},{"n":6,"name":"Dufftown (Speyside)","lat":57.444,"lon":-3.1372,"day":"Day 5","note":"Glenfiddich · Macallan · Glenlivet"},{"n":7,"name":"Pitlochry","lat":56.7,"lon":-3.73,"day":"Day 6","note":"Edradour Distillery · Blair Castle"}];
+const map = L.map('map', {scrollWheelZoom:true}).setView([56.9,-4.6], 7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors', maxZoom: 18
+}).addTo(map);
+const latlngs = stops.map(s => [s.lat, s.lon]);
+L.polyline(latlngs, {color:'#f2c14e', weight:4, opacity:0.85, dashArray:'6 6'}).addTo(map);
+stops.forEach(s => {
+  const icon = L.divIcon({className:'', html: '<div class="num-icon">'+s.n+'</div>', iconSize:[26,26], iconAnchor:[13,13]});
+  L.marker([s.lat, s.lon], {icon}).addTo(map)
+    .bindPopup('<div class="popup-day">'+s.day+'</div><div class="popup-name">'+s.name+'</div><div class="popup-note">'+s.note+'</div>');
+});
+map.fitBounds(latlngs, {padding:[40,40]});
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+</script>
+</body></html>
