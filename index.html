@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;font-family:'Segoe UI',Arial,sans-serif;backgroun
 .popup-link{display:inline-block;margin-top:8px;font-size:12px;color:#16243a;background:#f2c14e;padding:4px 10px;border-radius:6px;font-weight:700;text-decoration:none;}
 .num-icon{background:#f2c14e;color:#16243a;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);}
 .poi-icon{border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);}
-.famous-icon{background:#d4af37;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);}
+.famous-distillery-icon{background:#c9772e;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;border:3px solid #d4af37;box-shadow:0 2px 6px rgba(0,0,0,.5);}
 .landmark-icon{background:#4a90d9;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);}
 .locate-btn{background:#16243a;color:#f2c14e;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer;border:2px solid #f2c14e;}
 .me-dot{background:#3a86ff;border:3px solid #fff;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 4px rgba(58,134,255,.35);}
@@ -84,7 +84,8 @@ poiLayer.addTo(map);
 
 const famousLayer = L.layerGroup();
 famous.forEach(f => {
-  const icon = L.divIcon({className:'', html: '<div class="famous-icon">⭐</div>', iconSize:[24,24], iconAnchor:[12,12]});
+  // same whisky-glass icon as regular distilleries, gold border marks it as a famous/must-see name
+  const icon = L.divIcon({className:'', html: '<div class="famous-distillery-icon">🥃</div>', iconSize:[24,24], iconAnchor:[12,12]});
   L.marker([f.lat, f.lon], {icon})
     .bindPopup('<div class="popup-day">FAMOUS DISTILLERY</div><div class="popup-name">'+f.name+'</div><a class="popup-link" href="'+f.link+'" target="_blank" rel="noopener">Wikipedia ↗</a>')
     .addTo(famousLayer);
@@ -100,7 +101,7 @@ landmarks.forEach(l => {
 });
 landmarkLayer.addTo(map);
 
-L.control.layers({'Street': streetLayer, 'Satellite': satLayer}, {'Distilleries/Breweries/Castles': poiLayer, 'Famous Distilleries ⭐': famousLayer, 'Landmarks': landmarkLayer}, {position:'topright'}).addTo(map);
+L.control.layers({'Street': streetLayer, 'Satellite': satLayer}, {'Distilleries/Breweries/Castles': poiLayer, 'Famous Distilleries': famousLayer, 'Landmarks': landmarkLayer}, {position:'topright'}).addTo(map);
 
 map.fitBounds(routeLatLngs, {padding:[30,30]});
 
