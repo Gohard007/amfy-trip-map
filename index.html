@@ -26,7 +26,8 @@ html,body{margin:0;height:100%;font-family:'Segoe UI',Arial,sans-serif;backgroun
 .famous-distillery-icon{background:#c9772e;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;border:3px solid #d4af37;box-shadow:0 2px 6px rgba(0,0,0,.5);}
 .landmark-icon{background:#4a90d9;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);}
 .optionb-icon{border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;border:3px solid #3ad6c9;box-shadow:0 2px 6px rgba(0,0,0,.5);}
-.optionb-label{background:#3ad6c9;color:#0d1620;font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);white-space:nowrap;}
+.optionb-label{background:#3ad6c9 !important;color:#0d1620 !important;font-weight:800;font-size:12px;padding:3px 8px;border:2px solid #fff !important;border-radius:6px;white-space:nowrap;}
+.optionb-label::before{display:none;}
 .locate-btn{background:#16243a;color:#f2c14e;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer;border:2px solid #f2c14e;}
 .me-dot{background:#3a86ff;border:3px solid #fff;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 4px rgba(58,134,255,.35);}
 </style>
@@ -106,14 +107,11 @@ landmarkLayer.addTo(map);
 const optionBLayer = L.layerGroup();
 const optionBLatLngs = optionB.geometry.coordinates.map(c => [c[1], c[0]]);
 const optionBLine = L.polyline(optionBLatLngs, {color:'#3ad6c9', weight:5, opacity:0.9, dashArray:'10,8'})
-  .bindPopup('<div class="popup-day">ALTERNATE ROUTE</div><div class="popup-name">Option B: Royal Deeside</div><div class="popup-note">Dufftown → Ballater → Perth → Edinburgh, skips Aberdeen/coast. ~'+optionB.distKm+' km · ~'+optionB.hrs+' hrs for this stretch.</div>')
-  .addTo(optionBLayer);
-// permanent label at the line's midpoint showing distance/time without needing a tap
-const midIdx = Math.floor(optionBLatLngs.length / 2);
-L.marker(optionBLatLngs[midIdx], {
-  icon: L.divIcon({className:'', html: '<div class="optionb-label">Option B: '+optionB.distKm+' km · '+optionB.hrs+' hrs</div>', iconSize:null, iconAnchor:[60,12]}),
-  interactive: false
-}).addTo(optionBLayer);
+  .bindPopup('<div class="popup-day">ALTERNATE ROUTE</div><div class="popup-name">Option B: Royal Deeside</div><div class="popup-note">Dufftown → Ballater → Perth → Edinburgh, skips Aberdeen/coast. ~'+optionB.distKm+' km · ~'+optionB.hrs+' hrs for this stretch.</div>');
+optionBLine.bindTooltip('Option B: '+optionB.distKm+' km · '+optionB.hrs+' hrs', {
+  permanent: true, direction: 'center', className: 'optionb-label', sticky: false
+});
+optionBLine.addTo(optionBLayer);
 optionB.pois.forEach(p => {
   const style = poiStyle[p.category] || {color:'#fff', emoji:'📍'};
   const icon = L.divIcon({className:'', html: '<div class="optionb-icon" style="background:'+style.color+'">'+style.emoji+'</div>', iconSize:[24,24], iconAnchor:[12,12]});
