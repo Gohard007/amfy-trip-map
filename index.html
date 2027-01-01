@@ -120,9 +120,12 @@ optionB.pois.forEach(p => {
     .addTo(optionBLayer);
 });
 
+const optionBLabel = 'Option B: Deeside — ' + optionB.distKm + 'km/' + optionB.hrs + 'hrs (alt)';
+const overlayLayers = {'Distilleries/Breweries/Castles': poiLayer, 'Famous Distilleries': famousLayer, 'Landmarks': landmarkLayer};
+overlayLayers[optionBLabel] = optionBLayer;
 L.control.layers(
   {'Street': streetLayer, 'Satellite': satLayer},
-  {'Distilleries/Breweries/Castles': poiLayer, 'Famous Distilleries': famousLayer, 'Landmarks': landmarkLayer, 'Option B: Deeside — '+optionB.distKm+'km/'+optionB.hrs+'hrs (alt)': optionBLayer},
+  overlayLayers,
   {position:'topright'}
 ).addTo(map);
 
