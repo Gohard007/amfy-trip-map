@@ -1,20 +1,8 @@
-const CACHE='amfy-map-v2';
-self.addEventListener('install', e => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./','./index.html','./manifest.json'])));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-self.addEventListener('fetch', e => {
-  e.respondWith(
-    fetch(e.request).then(res => {
-      const resClone = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, resClone));
-      return res;
-    }).catch(() => caches.match(e.request))
-  );
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.map(k => caches.delete(k)));
+  await self.registration.unregister();
+  const clientsList = await self.clients.matchAll({type:'window'});
+  clientsList.forEach(client => client.navigate(client.url));
 });
